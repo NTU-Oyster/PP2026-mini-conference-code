@@ -1,0 +1,4 @@
+agent,opponent,ucb_c,pairs,seed,mbb_per_hand,ci95
+pimc:100000,random,0.25,5000,777,196.6,52.4
+pimc:100000,call,0.25,5000,777,205.1,17.4
+pimc:100000,rule,0.25,5000,777,-84.3,45.3

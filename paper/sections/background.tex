@@ -1,0 +1,79 @@
+\section{Background and Related Work}
+\label{sec:background}
+
+\paragraph{MCTS and ISMCTS}
+Each MCTS iteration selects a path from the root by a bandit rule, typically UCB1
+(UCT)~\cite{auer2002ucb,kocsis2006uct}, expands one new node, simulates the rest of the
+game with a rollout policy, and adds the result to the statistics of every node on the
+path~\cite{browne2012survey}. In imperfect-information games the searcher does not know
+the hidden state. Single-observer ISMCTS~\cite{cowling2012ismcts} samples a
+\emph{determinization} (a full hidden state consistent with the searcher's information) at
+the start of every iteration and searches a tree of the searcher's information sets, so
+statistics from different determinizations are pooled in the same nodes.
+
+\paragraph{PIMC}
+Perfect-information Monte Carlo samples $K$ determinizations, solves each one as a
+perfect-information game, and combines the root statistics. It is the classic baseline for
+card games. It suffers from \emph{strategy fusion}: it assumes that later decisions can
+depend on information the player will not have~\cite{frank1998search,long2010pimc}. Its $K$
+searches are independent, which makes it embarrassingly parallel.
+
+\paragraph{Parallel MCTS}
+Chaslot et al.~\cite{chaslot2008parallel} classified parallel MCTS into leaf, root and tree
+parallelization and evaluated \emph{virtual loss}, which they credit to Coulom: a thread
+temporarily records a loss on the nodes it is visiting so that other threads choose different
+paths. Root
+parallelization runs independent trees and merges the root statistics. It needs no
+synchronization but does not share what one tree learns below the root. Tree
+parallelization shares one tree, with global or per-node locks. Enzenberger and
+M\"uller~\cite{enzenberger2010lockfree} removed the locks in the Go program Fuego and
+tolerated the resulting races in the node statistics. Mirsoleimani et
+al.~\cite{mirsoleimani2018lockfree} built lock-free tree parallelization on atomic
+operations; they pack an integer reward sum and the visit count into one 64-bit word updated
+by \texttt{fetch\_add}. They also analyzed virtual loss~\cite{mirsoleimani2017virtualloss}. Sephton et
+al.~\cite{sephton2014parallel} parallelized ISMCTS with leaf, root, tree and tree with
+virtual loss on a strategy card game.
+
+\paragraph{Cost of atomic operations}
+On x86 the cost of an atomic is dominated by where the cache line is, not by the operation
+itself~\cite{schweizer2015atomics}: a contended line must move between cores on every update.
+An atomic integer add takes one such transfer; a CAS loop repeats its load and CAS whenever
+another core wrote in between.
+
+\paragraph{Low-precision accumulation}
+The error bound of recursive floating-point summation grows with the number of terms
+times the unit roundoff~\cite{higham2002accuracy}: each term is rounded to the spacing of the
+sum. BF16 is used in neural network training with wider accumulators~\cite{kalamkar2019bf16}.
+
+\paragraph{Contended counters and exact sums}
+The throughput of any atomic on a contended line is bounded by the line
+transfer~\cite{david2013everything}. Scalable statistics
+counters~\cite{dice2013counters} trade exactness or memory for less contention on a shared
+counter, and flat combining~\cite{hendler2010flat} lets one thread apply the pending
+operations of the others. Reproducible summation makes parallel floating-point sums independent
+of the order of the updates, by pre-rounding the terms to fixed bins~\cite{demmel2015reproducible}
+or by exact accumulation in a wide fixed-point format~\cite{collange2015reproducibility}. GPU
+molecular dynamics accumulates forces in fixed point with integer atomics~\cite{legrand2013spfp}.
+Root and tree parallelization have also been compared under time limits~\cite{steinmetz2021moretrees},
+and WU-UCT~\cite{liu2020wuuct} corrects the statistics for in-flight simulations held by a
+central master instead of using virtual loss. On clusters, \emph{slow tree parallelization}
+keeps one tree per machine and periodically averages the statistics of the nodes near the
+root~\cite{gelly2008parallelization,bourki2010scalability}; Pachi's distributed engine shares
+only the top levels and sends increments~\cite{pachisrc}.
+
+\paragraph{Difference from prior work}
+Prior parallel MCTS work fixes the numeric type of the node statistics and varies the
+synchronization around it. Lock-free schemes either accept lost
+updates~\cite{enzenberger2010lockfree} or pack integer statistics into one atomic
+word~\cite{mirsoleimani2018lockfree}; neither compares numeric formats. We make the numeric
+format the independent variable, because on x86 it decides which atomic protocol is
+available. We then use the exactness of an integer format to batch the updates of the
+hottest nodes within one shared tree. Packing the two statistics into one word follows
+Mirsoleimani et al.~\cite{mirsoleimani2018lockfree}; the production engines we examined keep
+separate fields~\cite{leelazero,katago}. Our combining differs from slow tree
+parallelization~\cite{gelly2008parallelization,bourki2010scalability,pachisrc} in that all
+threads share one tree, only its top levels are buffered, and the integer increments are added
+exactly rather than averaged or merged as floating-point means. We
+measure synchronization cost and decision quality in the same experiments, against an
+explicit FP64 noise floor. We do not claim the parallel schemes as
+new~\cite{sephton2014parallel}; we compare the formats under them.

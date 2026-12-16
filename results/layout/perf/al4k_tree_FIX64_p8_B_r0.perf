@@ -1,0 +1,8 @@
+# started on Sun Dec 13 19:13:32 2026
+
+87732274551,,cycles:u,30836775969,100.00,,
+29176232768,,instructions:u,30836775969,100.00,,
+73295140,,mem_load_retired.l1_miss:u,30836775969,100.00,,
+161441155,,l2_rqsts.rfo_miss:u,30836775969,100.00,,
+129555,,dtlb_load_misses.walk_completed:u,30836775969,100.00,,
+18708708,,mem_load_l3_hit_retired.xsnp_no_fwd:u,30836775969,100.00,,

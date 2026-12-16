@@ -1,0 +1,143 @@
+\input{sections/rq4}
+\input{sections/layout_app}
+\input{sections/sweep_app}
+\section{Sensitivity to the read order in selection}
+\label{app:select}
+A first version of our selection code read the visit counts of all children, computed the
+logarithm, and read the reward sums in a second loop. The final version reads the visit count
+and the sum of one child together. Every timed result and every multi-threaded quality result
+in this paper was produced with the final version (all cluster runs of the search with one
+executable). The single-thread quality runs, the reference actions and the matches
+(single-threaded searches) ran with the first version. With one thread both versions read the
+same values: rerunning the single-thread shard with $N=10^5$ (250 states, 3 seeds, five
+formats, \V{chkrows} runs) with the final executable reproduced every action, visit count and
+value (\V{chkdiff} runs differed). In an interleaved diagnostic run
+(\V{selstates} states, $m=1$, $N=10^6$), this change alone made \Fcas
+\V{selpct:F64_CAS:p8}\% faster on 8 threads but \V{selpct:F64_CAS:p1}\% slower on one thread
+(\Fix: \V{selpct:FIX64:p8}\% faster, \V{selpct:FIX64:p1}\% slower). With contention, reading
+each child's line once before another thread can take it away saves a transfer; we have no
+explanation for the single-thread loss, which affects only the atomic formats. Absolute
+speedups of shared trees with one rollout per leaf are therefore sensitive to such details by
+tens of percent, which is why every comparison in this paper is made between schemes that
+were run interleaved with the same code.
+
+\section{Sanity check: matches}
+\label{app:match}
+Each deal is played twice with the seats swapped. The rule-based player estimates its equity
+against a random hand by Monte Carlo; it raises above 60\% equity, folds when the equity is
+below the pot odds, and calls otherwise. Table~\ref{tab:match} confirms that the agents are reasonable. ISMCTS beats the random and
+always-call players by a wide margin, so the search works. It loses to the rule-based player
+at both budgets. We believe this comes from single-observer ISMCTS sampling the opponent's
+cards uniformly, without inferring anything from the opponent's bets. We checked
+the search for implementation errors against exact river equities (\S\ref{sec:formats}) and
+found none. PIMC at $10^5$ iterations wins less against the random and always-call players
+than at $10^4$ but loses less to the rule-based player; we did not investigate why.
+
+\begin{table}[!ht]
+\caption{Duplicate matches, \V{pairs} pairs per cell, in milli-big-blinds per hand with
+  95\% confidence interval (single-threaded agents; budget in iterations).}
+\label{tab:match}
+\small
+\input{generated/tab_match}
+\end{table}
+
+\section{Additional figures and tables}
+\label{app:extra}
+The figures follow the order of the sections that cite them: Figure~\ref{fig:efficiency} shows the parallel
+efficiency of the runs in Figure~\ref{fig:speedup} (\S\ref{sec:rq1}),
+Figures~\ref{fig:contention} and~\ref{fig:micro} the retry counts and the contended-update
+microbenchmark (\S\ref{sec:rq2}), Figure~\ref{fig:pareto} speed versus quality at equal time (\S\ref{sec:rq3}), Figures~\ref{fig:usl} and~\ref{fig:uslws} the USL fits on the
+cluster and the workstation (Appendix~\ref{app:rq4}), and Figures~\ref{fig:sweep} and~\ref{fig:depth}
+the combining parameters and the visit distribution (\S\ref{sec:rq5}, Appendix~\ref{app:sweep}). Table~\ref{tab:cycles}
+normalizes the workstation counter run by cycles (\S\ref{sec:ws}).
+
+\begin{table}[t]
+\caption{Workstation counter run ($m=1$, \V{pstates} states, one process per scheme and
+  thread count, not interleaved, so its wall-time ratios differ from Figure~\ref{fig:ws}): speedup of root parallelization
+  over the sequential search and the \Fcas/\Fix ratio, in wall time and in user-mode cycles
+  summed over threads.}
+\label{tab:cycles}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{root speedup} & \multicolumn{2}{c}{\Fcas/\Fix} \\
+threads & wall & cycles & wall & cycles \\
+\midrule
+8 & \V{wallroot:p8} & \V{cycroot:p8} & \V{wallfix:p8} & \V{cycfix:p8} \\
+36 & \V{wallroot:p36} & \V{cycroot:p36} & \V{wallfix:p36} & \V{cycfix:p36} \\
+72 & \V{wallroot:p72} & \V{cycroot:p72} & \V{wallfix:p72} & \V{cycfix:p72} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_efficiency}
+\caption{RQ1: parallel efficiency (speedup over the sequential search divided by threads),
+  same runs as Figure~\ref{fig:speedup}.}
+\label{fig:efficiency}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_contention}
+\caption{RQ2: failed CAS attempts per reward update (CAS formats) and failed lock
+  acquisitions per update (\Flock), versus threads, $N=10^6$; totals over 100 states
+  $\times$ 5 seeds. \Fix has no retries by construction.}
+\label{fig:contention}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_micro}
+\caption{RQ2: time per update of one shared cache line beyond the private work between
+  updates, median of 5 repetitions. ``2 x fetch\_add'' updates two words of the same line.
+  On the workstation only the runs without private work are shown: there the calibrated
+  work and the timed loop disagree by more than the update cost at low thread counts.}
+\label{fig:micro}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_pareto}
+\caption{Speed versus quality at equal wall time: 10\,ms per decision on 8 threads, 1000
+  states, \V{htseeds} seeds. $x$: median rollouts per second; $y$: agreement with the reference.}
+\label{fig:pareto}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig7_usl}
+\caption{RQ4: measured self-speedup (solid) and the Universal Scalability Law fitted on 1--4
+  threads (dashed), $N=10^6$, interleaved runs. The shaded region is predicted, not fitted.}
+\label{fig:usl}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_usl_ws}
+\caption{Workstation: measured self-speedup (solid) and the Universal Scalability Law fitted on
+  1--8 threads (dashed), $N=10^6$. The shaded region (16--72 threads) is predicted; 72
+  threads span both sockets.}
+\label{fig:uslws}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig9_sweep}
+\caption{RQ5: sensitivity to the combining parameters. Left and middle: speedup over the
+  sequential search, $N=10^6$, median over 50 states $\times$ 2 seeds. Right: agreement with
+  the reference minus that of \Fcas on the same states, $N=10^5$, 8 threads, 1000 states,
+  one seed, with 95\% bootstrap intervals.}
+\label{fig:sweep}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_depth}
+\caption{RQ5: \Fc{D}{64} ($D=0$ is \Fpack), $m=1$, 8 threads, $N=10^6$, \V{dstates} states, one
+  seed. Left: median search time. Right: share of iterations that update the most visited
+  node not buffered by combining (median and interquartile range over states).}
+\label{fig:depth}
+\end{figure}
+

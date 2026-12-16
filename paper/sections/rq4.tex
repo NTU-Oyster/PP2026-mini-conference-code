@@ -1,0 +1,28 @@
+\section{RQ4: Predicting larger thread counts}
+\label{app:rq4}\label{sec:rq4}
+
+\textbf{The Universal Scalability Law fitted on 1--4 threads predicts 8 threads within
+\V{umae:p8:tree:usl}\% on average for the shared trees, slightly better than Amdahl's law
+(\V{umae:p8:tree:amdahl}\%); neither predicts SMT.}
+The USL~\cite{gunther2007guerrilla} models throughput at fixed work as
+$X(p)=X(1)\,p/(1+\sigma(p-1)+\kappa p(p-1))$, with contention $\sigma$ and coherency
+$\kappa$. Since $X\propto1/T$, the model is linear in $\sigma$ and $\kappa$ after
+$pT(p)/T(1)-1=\sigma(p-1)+\kappa p(p-1)$, which we fit by least squares with
+$\sigma,\kappa\ge0$ to the median times on $p\in\{1,2,4\}$ for every scheme and $m$
+(Figure~\ref{fig:usl}). As a baseline we fit Amdahl's law with a
+linear contention term, $T(p)=T(1)(s+(1-s)/p)+c(p-1)$, on the same points.
+The coherency term is zero in \V{ukapzero} of the \V{ufits} fits. With $m=1$ the contention
+term of every format without combining exceeds 1 (\eg $\sigma=\V{usig:m1:F64_CAS}$ for \Fcas),
+so the model says that throughput never exceeds that of one thread and saturates at $1/\sigma$
+of it: the hot lines admit one update at a time. Combining lowers $\sigma$ to
+\V{usig:m1:PACK64_D4B64} and root parallelization to \V{usig:m1:root}; with $m=64$ every
+scheme has $\sigma\le\V{usig:m64:PACK64}$. The predictions for 8 threads err by
+\V{umae:p8:tree:usl}\% on average (at most \V{umax:p8:tree:usl}\%) for tree parallelization and
+\V{umae:p8:root:usl}\% for root parallelization. For 16 threads both models err by about
+\V{umae:p16:tree:usl}\% (at most \V{umax:p16:tree:usl}\%), in both directions: they treat a
+hardware thread as a core, while an SMT sibling adds much less. On the workstation, fitted on
+1--8 physical cores, the USL errs by \V{wumae:p16:tree:usl}, \V{wumae:p36:tree:usl} and
+\V{wumae:p72:tree:usl}\% on 16, 36 and 72 threads (Amdahl: \V{wumae:p16:tree:amdahl},
+\V{wumae:p36:tree:amdahl}, \V{wumae:p72:tree:amdahl}\%; Figure~\ref{fig:uslws}): neither model
+knows the socket boundary (\S\ref{sec:ws}).
+

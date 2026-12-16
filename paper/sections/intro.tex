@@ -1,0 +1,73 @@
+\section{Introduction}
+
+Monte Carlo tree search (MCTS) builds a search tree by repeated random simulation and keeps
+two statistics in every node: a visit count and a reward sum~\cite{kocsis2006uct,browne2012survey}.
+The standard way to use many cores in one search is \emph{tree parallelization}: all threads
+descend, expand and update a single shared tree~\cite{chaslot2008parallel}. Every iteration
+ends with a read-modify-write of the statistics of every node on its path, and the nodes near
+the root lie on every path. Tree parallelization therefore turns the node statistics into a
+small set of heavily contended shared variables. Earlier work asked whether these updates need
+locks~\cite{chaslot2008parallel,enzenberger2010lockfree,mirsoleimani2018lockfree}. We ask a
+question that comes before it: \emph{in which numeric format should the reward sum be stored?}
+
+The format decides more than precision. Current x86 processors have an atomic integer add
+(\texttt{lock xadd}) but no atomic floating-point add. A \texttt{double} reward sum can only be
+updated under a lock or with a compare-and-swap (CAS) loop that retries when another thread
+wrote first. A 64-bit fixed-point sum can be updated with one \texttt{fetch\_add} that never
+retries. Narrower floating-point formats make nodes smaller but round every addition more
+coarsely. Rounding errors in long running sums can grow with the number of
+terms~\cite{higham2002accuracy}, and MCTS sums millions of rewards in the nodes it trusts
+most. The format thus couples three things that are usually studied apart:
+the synchronization protocol, the memory footprint, and the numerical error that can change
+the chosen move.
+
+We study this coupling in a workload that is common in game AI and that exposes the problem
+sharply: single-observer information-set MCTS (ISMCTS)~\cite{cowling2012ismcts} for heads-up
+limit Texas Hold'em (HULH). Our open-loop variant keys nodes by public action sequences only,
+not by the dealt cards, so the search tree of HULH is small (at most 16\,584 nodes from the start of a betting round) and very hot. Poker
+here is a representative imperfect-information search workload. We do not aim to build a
+strong poker agent; equilibrium methods such as CFR dominate that
+goal~\cite{zinkevich2007cfr,bowling2015solved,brown2018libratus,brown2019pluribus}.
+
+\paragraph{Research questions}
+\begin{description}
+\item[RQ1 (speedup)] How do tree parallelization with each format, root parallelization and
+  PIMC scale with the thread count, and how does this depend on the work per iteration?
+\item[RQ2 (synchronization)] What does each update protocol (lock, CAS loop,
+  \texttt{fetch\_add}) cost under contention, and where does the time go?
+\item[RQ3 (quality)] Does a narrower or fixed-point sum change the chosen action beyond the
+  run-to-run noise of FP64?
+\item[RQ4 (prediction)] Can a scalability model fitted on a few threads predict the speedup
+  at more threads? (Appendix~\ref{app:rq4})
+\item[RQ5 (exactness)] Can exact integer sums be used to remove shared updates, and what
+  does that cost in decision quality?
+\end{description}
+
+\paragraph{Contributions}
+\begin{itemize}
+\item One ISMCTS code base with five interchangeable reward-sum formats, two
+  synchronization-free baselines and per-thread contention counters (\S\ref{sec:method}).
+\item Interleaved strong-scaling measurements on 8 cores of one socket and up to 72 cores on
+  two sockets, a contended-update microbenchmark and hardware counters (RQ1, RQ2). On x86 the
+  ordering lock $>$ CAS $>$ \texttt{fetch\_add} holds. On 8 physical cores the gap shrinks as
+  iterations become more expensive; under SMT and on 72 cores it persists even with 64
+  rollouts per leaf. On closed-loop trees whose footprint exceeds L2, and with every node in
+  its own 64\,KiB slot, the gap changes by a few percent at most on 8--72 threads, although
+  there neither raised the L2 miss rate.
+\item A paired, equivalence-tested comparison of decision quality against a high-budget
+  reference and the FP64 noise floor (RQ3): fixed point never differs significantly from FP64
+  and is equivalent within one point at $10^6$ and $10^7$ iterations with one thread and at
+  $10^6$ with 8 threads; with one thread FP32 loses accuracy at $10^7$ iterations, and BF16
+  loses it at every budget.
+\item Two uses of exact integer sums (RQ5, \S\ref{sec:pack}). The first packs the visit count
+  and the sum into one 64-bit word, as Mirsoleimani et al.~\cite{mirsoleimani2018lockfree}
+  do. The second is per-thread write combining of the hottest levels, an exact, shared-memory
+  counterpart of slow tree parallelization on
+  clusters~\cite{gelly2008parallelization,bourki2010scalability}. Combining is the only shared
+  open-loop tree in our study that beats the sequential search with one rollout per leaf, but its
+  staleness costs decision quality per iteration.
+\end{itemize}
+The measurements also give a negative result that frames the others. On this workload, tree
+parallelization of the open-loop tree with one rollout per leaf is slower than the sequential search at every thread
+count, while root parallelization scales almost linearly. The choice of format matters only
+when a shared tree is needed, and we identify the regime in which it is.

@@ -1,0 +1,4 @@
+threads,root_cycle,root_wall,fix64_over_cas_cycle,fix64_over_cas_wall
+8,6.75,4.51,1.25,1.52
+36,23.0,15.14,1.56,1.55
+72,39.97,26.8,1.61,1.46

@@ -1,0 +1,84 @@
+%% Based on the PPoPP 2026 template (acmart sigplan, 10pt); acmart.cls is included.
+%% Camera-ready version: not anonymous, no line numbers.
+\documentclass[sigplan,10pt]{acmart}
+\settopmatter{printfolios=true,printccs=false,printacmref=false}
+
+\acmConference[PPoPP '27]{The 32nd ACM SIGPLAN Annual Symposium on
+  Principles and Practice of Parallel Programming}{March 20--24, 2027}
+  {Salt Lake City, UT, USA}
+\acmYear{2027}
+\setcopyright{none}
+\acmISBN{}
+\acmDOI{}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xspace}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta}
+\graphicspath{{figures/}}
+
+%% Every number from the experiments is printed through \V{key}; the keys are defined in
+%% generated/values.tex by scripts/make_tex.py from results/summary/*.csv.
+\input{generated/values}
+\makeatletter
+\newcommand{\V}[1]{\ifcsname v@#1\endcsname\csname v@#1\endcsname\else
+  \textbf{??\detokenize{#1}}\PackageWarning{values}{Undefined value #1}\fi}
+\makeatother
+\newcommand{\fmt}[1]{\textsf{#1}}
+\newcommand{\Flock}{\fmt{F64-lock}\xspace}
+\newcommand{\Fcas}{\fmt{F64-CAS}\xspace}
+\newcommand{\Fthirtytwo}{\fmt{F32-CAS}\xspace}
+\newcommand{\Fix}{\fmt{FIX64}\xspace}
+\newcommand{\Fbf}{\fmt{BF16-CAS}\xspace}
+\newcommand{\Fpack}{\fmt{PACK64}\xspace}
+\newcommand{\Fc}[2]{\fmt{PACK64+C(#1,#2)}\xspace}
+\newcommand{\eg}{e.g.,\xspace}
+\newcommand{\ie}{i.e.,\xspace}
+
+%% Let TeX stretch interword space a little instead of letting long \texttt or format
+%% names stick out of the column.
+\setlength{\emergencystretch}{1.5em}
+
+\bibliographystyle{ACM-Reference-Format}
+
+\begin{document}
+
+\title[Numeric Precision of Node Statistics in Parallel ISMCTS]{Numeric Precision of Node Statistics in Parallel ISMCTS for Texas Hold'em:
+  Speed, Synchronization, and Decision Quality}
+
+\author{Yi Huang (B13902040)}
+\affiliation{\institution{National Taiwan University}\city{Taipei}\country{Taiwan}}
+\email{b13902040@ntu.edu.tw}
+\author{Heng-Yi Li (B13902011)}
+\affiliation{\institution{National Taiwan University}\city{Taipei}\country{Taiwan}}
+\email{b13902011@ntu.edu.tw}
+\author{Yu-Chi Shih (B13902002)}
+\affiliation{\institution{National Taiwan University}\city{Taipei}\country{Taiwan}}
+\email{b13902002@csie.ntu.edu.tw}
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\keywords{Monte Carlo tree search, tree parallelization, atomic operations,
+  fixed-point arithmetic, floating-point summation, imperfect-information games}
+
+\maketitle
+\pdfinfo{/Author (Yi Huang, Heng-Yi Li, Yu-Chi Shih)}
+
+\input{sections/intro}
+\input{sections/background}
+\input{sections/method}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/workload}
+
+\bibliography{refs}
+
+\appendix
+\input{sections/appendix}
+\clearpage
+
+\end{document}

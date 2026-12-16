@@ -1,0 +1,8 @@
+# started on Mon Nov 30 14:28:43 2026
+
+4661372268,,cycles:u,3515956433,100.00,,
+1596839103,,instructions:u,3515956433,100.00,,
+133161,,ocr.demand_rfo.l3_hit.snoop_hitm:u,3515956433,100.00,,
+245375,,mem_load_l3_hit_retired.xsnp_fwd:u,3515956433,100.00,,
+104365,,mem_load_l3_miss_retired.remote_hitm:u,3515956433,100.00,,
+438643,,l2_rqsts.rfo_miss:u,3515956433,100.00,,

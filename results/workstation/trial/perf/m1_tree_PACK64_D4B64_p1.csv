@@ -1,0 +1,2 @@
+scheme,format,threads,budget,state_id,seed,wall_time_s,rollouts_per_s,cas_retries,lock_waits,node_count,bytes_per_node,updates,lost_expansions,playouts,street,atomics
+tree,PACK64_D4B64,1,1000000,0,1000,0.355927942,2809557.4,0,0,4891,24,2010282,0,1,0,2010282

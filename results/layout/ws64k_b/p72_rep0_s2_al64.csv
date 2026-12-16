@@ -1,0 +1,4 @@
+scheme,format,threads,budget,state_id,seed,wall_time_s,rollouts_per_s,cas_retries,lock_waits,node_count,bytes_per_node,updates,lost_expansions,playouts,street,atomics,closed_loop
+serial,F64_PLAIN,1,1000000,22,1000,0.124098573,8058110.4,0,0,152,64,2941925,0,1,2,0,0
+tree,FIX64,72,1000000,22,1000,0.234738435,4260060.8,0,0,158,64,5852138,9,1,2,8778128,0
+tree,F64_CAS,72,1000000,22,1000,0.250331499,3994703.0,2333573,0,139,64,5866505,48,1,2,8799688,0

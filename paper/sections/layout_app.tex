@@ -1,0 +1,67 @@
+\section{Trees that do not fit in L2: details}
+\label{app:layout}
+
+\paragraph{Closed-loop tree}
+After a chance node the closed-loop search looks the child up in a lock-free hash table keyed
+by the parent and the dealt cards, installed with one CAS; chance nodes carry no statistics.
+The open-loop code path is unchanged: with one thread, open-loop results are bit-identical to
+the version used for the rest of the paper. With one thread the median tree is
+\V{cl:cluster:0:p1:closed:footprint_MiB}\,MiB on preflop states (open loop:
+\V{cl:cluster:0:p1:open:footprint_MiB}\,MiB); only preflop and flop trees exceed L2. Each
+(state, seed) ran two processes that differ only in the tree, in random order, on 8 cluster
+cores (100 states $\times$ 3 seeds) and on 8, 36 and 72 workstation threads (50 $\times$ 3).
+
+\paragraph{Node layout}
+A compile-time alignment gives every node a slot of 64\,B (one cache line), 4\,KiB or 64\,KiB;
+the 4\,KiB and 64\,KiB pools are placed on 2\,MiB pages. With one thread, every layout reproduces the packed build bit for bit
+(decisions, values, visit counts and contention counters). Each (state, seed) ran one
+process per layout in random order. With 4\,KiB slots the hot part of the tree still fits in
+the 16 L2 sets it maps to; only L1 misses rise (Table~\ref{tab:layoutctr}), so we report the
+64\,KiB layout. The 64\,KiB layout also leaves each node alone in its 4\,KiB block and lowers \Fcas
+retries slightly; with 4\,KiB slots the shared trees speed up in the same way, so this is a
+placement effect, not a capacity effect. Counters for the 64\,KiB layout ran in a separate
+batch on a different workstation from the other layouts.
+
+\begin{table}[t]
+\caption{Workstation counters per iteration ($m=1$, 20 states, 2 processes per cell, no
+  multiplexing). al8: packed nodes (the paper's build); al64, al4k, al64k: one node per 64\,B,
+  4\,KiB, 64\,KiB slot; closed: closed-loop tree with packed nodes. fwd: L3 hits forwarded
+  from another core's cache.}
+\label{tab:layoutctr}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{sequential} & \multicolumn{3}{c}{\Fcas, 8 threads} \\
+layout & L1 & L2 & L3 & L2 & L3 & fwd \\
+\midrule
+al8 & \V{lp:al8:serial:p1:l1_miss} & \V{lp:al8:serial:p1:l2_miss} & \V{lp:al8:serial:p1:l3_miss} & \V{lp:al8:F64_CAS:p8:l2_miss} & \V{lp:al8:F64_CAS:p8:l3_miss} & \V{lp:al8:F64_CAS:p8:l3hit_fwd_other_core} \\
+al64 & \V{lp:al64:serial:p1:l1_miss} & \V{lp:al64:serial:p1:l2_miss} & \V{lp:al64:serial:p1:l3_miss} & \V{lp:al64:F64_CAS:p8:l2_miss} & \V{lp:al64:F64_CAS:p8:l3_miss} & \V{lp:al64:F64_CAS:p8:l3hit_fwd_other_core} \\
+al4k & \V{lp:al4k:serial:p1:l1_miss} & \V{lp:al4k:serial:p1:l2_miss} & \V{lp:al4k:serial:p1:l3_miss} & \V{lp:al4k:F64_CAS:p8:l2_miss} & \V{lp:al4k:F64_CAS:p8:l3_miss} & \V{lp:al4k:F64_CAS:p8:l3hit_fwd_other_core} \\
+al64k & \V{lp:al64k:serial:p1:l1_miss} & \V{lp:al64k:serial:p1:l2_miss} & \V{lp:al64k:serial:p1:l3_miss} & \V{lp:al64k:F64_CAS:p8:l2_miss} & \V{lp:al64k:F64_CAS:p8:l3_miss} & \V{lp:al64k:F64_CAS:p8:l3hit_fwd_other_core} \\
+closed & \V{lp:closed:serial:p1:l1_miss} & \V{lp:closed:serial:p1:l2_miss} & \V{lp:closed:serial:p1:l3_miss} & \V{lp:closed:F64_CAS:p8:l2_miss} & \V{lp:closed:F64_CAS:p8:l3_miss} & \V{lp:closed:F64_CAS:p8:l3hit_fwd_other_core} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Change of the \Fcas/\Fix time ratio (paired, geometric mean, 95\% bootstrap interval
+  over states) when the tree is closed-loop (vs.\ open loop) or the nodes use 64\,KiB slots
+  (vs.\ 64\,B). Cluster: 100 states $\times$ 3 seeds; workstation: 50 $\times$ 3.}
+\label{tab:bigtree}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+threads & closed/open & al64k/al64 \\
+\midrule
+8 (cluster) & \V{cl:cluster:all:p8:closed_open:ratio_FIX64_F64_CAS} [\V{cl:cluster:all:p8:closed_open:ratio_FIX64_F64_CAS:lo}, \V{cl:cluster:all:p8:closed_open:ratio_FIX64_F64_CAS:hi}] & \V{lay:cluster64k:all:p8:al64k_al64:change_ratio_FIX64_F64_CAS} [\V{lay:cluster64k:all:p8:al64k_al64:change_ratio_FIX64_F64_CAS:lo}, \V{lay:cluster64k:all:p8:al64k_al64:change_ratio_FIX64_F64_CAS:hi}] \\
+8 (ws) & \V{cl:ws_a:all:p8:closed_open:ratio_FIX64_F64_CAS} [\V{cl:ws_a:all:p8:closed_open:ratio_FIX64_F64_CAS:lo}, \V{cl:ws_a:all:p8:closed_open:ratio_FIX64_F64_CAS:hi}] & \V{lay:ws64k_a:all:p8:al64k_al64:change_ratio_FIX64_F64_CAS} [\V{lay:ws64k_a:all:p8:al64k_al64:change_ratio_FIX64_F64_CAS:lo}, \V{lay:ws64k_a:all:p8:al64k_al64:change_ratio_FIX64_F64_CAS:hi}] \\
+36 (ws) & \V{cl:ws_a:all:p36:closed_open:ratio_FIX64_F64_CAS} [\V{cl:ws_a:all:p36:closed_open:ratio_FIX64_F64_CAS:lo}, \V{cl:ws_a:all:p36:closed_open:ratio_FIX64_F64_CAS:hi}] & \V{lay:ws64k_a:all:p36:al64k_al64:change_ratio_FIX64_F64_CAS} [\V{lay:ws64k_a:all:p36:al64k_al64:change_ratio_FIX64_F64_CAS:lo}, \V{lay:ws64k_a:all:p36:al64k_al64:change_ratio_FIX64_F64_CAS:hi}] \\
+72 (ws) & \V{cl:ws_b:all:p72:closed_open:ratio_FIX64_F64_CAS} [\V{cl:ws_b:all:p72:closed_open:ratio_FIX64_F64_CAS:lo}, \V{cl:ws_b:all:p72:closed_open:ratio_FIX64_F64_CAS:hi}] & \V{lay:ws64k_b:all:p72:al64k_al64:change_ratio_FIX64_F64_CAS} [\V{lay:ws64k_b:all:p72:al64k_al64:change_ratio_FIX64_F64_CAS:lo}, \V{lay:ws64k_b:all:p72:al64k_al64:change_ratio_FIX64_F64_CAS:hi}] \\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:bigtree} lists the paired changes. Subsets by betting round scatter in both
+directions by up to 7\%, including on river states, whose closed- and open-loop trees are
+identical, so we do not interpret them.

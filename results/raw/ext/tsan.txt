@@ -1,0 +1,3 @@
+test_search exit=0 warnings=0
+25578 checks, 0 failures
+negative_control warnings=19

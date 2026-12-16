@@ -1,0 +1,169 @@
+subset,threads,layout,measure,value,lo,hi,n
+all,1,al8,nodes_serial,237.5,8.0,10615.0,300
+all,1,al4k/al64,time serial,1.049,1.044,1.054,300
+all,1,al64/al8,time serial,0.994,0.993,0.996,300
+all,1,al4k/al8,time serial,1.043,1.038,1.049,300
+all,1,al4k/al64,time F64_CAS,1.21,1.184,1.235,300
+all,1,al64/al8,time F64_CAS,0.999,0.994,1.005,300
+all,1,al4k/al8,time F64_CAS,1.209,1.181,1.238,300
+all,1,al4k/al64,time FIX64,1.156,1.133,1.178,300
+all,1,al64/al8,time FIX64,1.008,1.003,1.013,300
+all,1,al4k/al8,time FIX64,1.165,1.143,1.187,300
+all,8,al4k/al64,time F64_CAS,0.908,0.897,0.919,300
+all,8,al64/al8,time F64_CAS,0.932,0.918,0.945,300
+all,8,al4k/al8,time F64_CAS,0.846,0.829,0.863,300
+all,8,al4k/al64,time FIX64,0.91,0.897,0.923,300
+all,8,al64/al8,time FIX64,0.96,0.946,0.975,300
+all,8,al4k/al8,time FIX64,0.874,0.858,0.89,300
+all,1,al8,ratio FIX64/F64_CAS,0.99,0.983,0.998,300
+all,1,al64,ratio FIX64/F64_CAS,0.982,0.974,0.99,300
+all,1,al4k,ratio FIX64/F64_CAS,1.028,1.018,1.037,300
+all,1,al4k/al64,change ratio FIX64/F64_CAS,1.047,1.04,1.054,300
+all,1,al64/al8,change ratio FIX64/F64_CAS,0.991,0.983,0.999,300
+all,1,al4k/al8,change ratio FIX64/F64_CAS,1.038,1.03,1.046,300
+all,8,al8,ratio FIX64/F64_CAS,1.225,1.207,1.243,300
+all,8,al64,ratio FIX64/F64_CAS,1.189,1.171,1.207,300
+all,8,al4k,ratio FIX64/F64_CAS,1.186,1.167,1.206,300
+all,8,al4k/al64,change ratio FIX64/F64_CAS,0.998,0.982,1.013,300
+all,8,al64/al8,change ratio FIX64/F64_CAS,0.97,0.954,0.987,300
+all,8,al4k/al8,change ratio FIX64/F64_CAS,0.968,0.951,0.986,300
+big,1,al8,nodes_serial,2697.0,1026.0,10615.0,95
+big,1,al4k/al64,time serial,1.061,1.052,1.069,95
+big,1,al64/al8,time serial,0.994,0.992,0.997,95
+big,1,al4k/al8,time serial,1.055,1.045,1.064,95
+big,1,al4k/al64,time F64_CAS,1.282,1.238,1.324,95
+big,1,al64/al8,time F64_CAS,1.015,1.009,1.019,95
+big,1,al4k/al8,time F64_CAS,1.301,1.253,1.346,95
+big,1,al4k/al64,time FIX64,1.215,1.178,1.25,95
+big,1,al64/al8,time FIX64,1.012,1.004,1.02,95
+big,1,al4k/al8,time FIX64,1.23,1.19,1.267,95
+big,8,al4k/al64,time F64_CAS,0.894,0.874,0.914,95
+big,8,al64/al8,time F64_CAS,0.933,0.91,0.955,95
+big,8,al4k/al8,time F64_CAS,0.834,0.804,0.863,95
+big,8,al4k/al64,time FIX64,0.93,0.909,0.952,95
+big,8,al64/al8,time FIX64,0.952,0.924,0.981,95
+big,8,al4k/al8,time FIX64,0.885,0.861,0.91,95
+big,1,al8,ratio FIX64/F64_CAS,0.989,0.976,1.002,95
+big,1,al64,ratio FIX64/F64_CAS,0.991,0.974,1.009,95
+big,1,al4k,ratio FIX64/F64_CAS,1.046,1.024,1.069,95
+big,1,al4k/al64,change ratio FIX64/F64_CAS,1.056,1.047,1.064,95
+big,1,al64/al8,change ratio FIX64/F64_CAS,1.002,0.996,1.009,95
+big,1,al4k/al8,change ratio FIX64/F64_CAS,1.058,1.048,1.069,95
+big,8,al8,ratio FIX64/F64_CAS,1.238,1.207,1.271,95
+big,8,al64,ratio FIX64/F64_CAS,1.214,1.175,1.253,95
+big,8,al4k,ratio FIX64/F64_CAS,1.167,1.139,1.199,95
+big,8,al4k/al64,change ratio FIX64/F64_CAS,0.961,0.934,0.988,95
+big,8,al64/al8,change ratio FIX64/F64_CAS,0.981,0.95,1.013,95
+big,8,al4k/al8,change ratio FIX64/F64_CAS,0.943,0.911,0.974,95
+0,1,al8,nodes_serial,3638.0,850.0,10615.0,75
+0,1,al4k/al64,time serial,1.059,1.047,1.07,75
+0,1,al64/al8,time serial,0.991,0.989,0.994,75
+0,1,al4k/al8,time serial,1.049,1.036,1.062,75
+0,1,al4k/al64,time F64_CAS,1.261,1.203,1.317,75
+0,1,al64/al8,time F64_CAS,1.014,1.007,1.02,75
+0,1,al4k/al8,time F64_CAS,1.279,1.217,1.339,75
+0,1,al4k/al64,time FIX64,1.193,1.147,1.238,75
+0,1,al64/al8,time FIX64,1.013,1.002,1.023,75
+0,1,al4k/al8,time FIX64,1.209,1.159,1.258,75
+0,8,al4k/al64,time F64_CAS,0.908,0.886,0.93,75
+0,8,al64/al8,time F64_CAS,0.923,0.897,0.947,75
+0,8,al4k/al8,time F64_CAS,0.838,0.806,0.87,75
+0,8,al4k/al64,time FIX64,0.947,0.922,0.973,75
+0,8,al64/al8,time FIX64,0.936,0.911,0.962,75
+0,8,al4k/al8,time FIX64,0.886,0.86,0.913,75
+0,1,al8,ratio FIX64/F64_CAS,0.989,0.972,1.007,75
+0,1,al64,ratio FIX64/F64_CAS,0.99,0.968,1.014,75
+0,1,al4k,ratio FIX64/F64_CAS,1.047,1.018,1.078,75
+0,1,al4k/al64,change ratio FIX64/F64_CAS,1.057,1.047,1.067,75
+0,1,al64/al8,change ratio FIX64/F64_CAS,1.001,0.993,1.01,75
+0,1,al4k/al8,change ratio FIX64/F64_CAS,1.058,1.044,1.073,75
+0,8,al8,ratio FIX64/F64_CAS,1.242,1.21,1.277,75
+0,8,al64,ratio FIX64/F64_CAS,1.225,1.176,1.276,75
+0,8,al4k,ratio FIX64/F64_CAS,1.174,1.135,1.219,75
+0,8,al4k/al64,change ratio FIX64/F64_CAS,0.959,0.93,0.987,75
+0,8,al64/al8,change ratio FIX64/F64_CAS,0.986,0.952,1.021,75
+0,8,al4k/al8,change ratio FIX64/F64_CAS,0.945,0.911,0.977,75
+1,1,al8,nodes_serial,701.0,216.0,1994.0,75
+1,1,al4k/al64,time serial,1.063,1.054,1.071,75
+1,1,al64/al8,time serial,0.996,0.993,0.999,75
+1,1,al4k/al8,time serial,1.059,1.049,1.067,75
+1,1,al4k/al64,time F64_CAS,1.302,1.267,1.333,75
+1,1,al64/al8,time F64_CAS,1.007,0.999,1.016,75
+1,1,al4k/al8,time F64_CAS,1.312,1.276,1.344,75
+1,1,al4k/al64,time FIX64,1.228,1.191,1.261,75
+1,1,al64/al8,time FIX64,1.007,0.999,1.016,75
+1,1,al4k/al8,time FIX64,1.236,1.202,1.266,75
+1,8,al4k/al64,time F64_CAS,0.869,0.85,0.888,75
+1,8,al64/al8,time F64_CAS,0.914,0.88,0.946,75
+1,8,al4k/al8,time F64_CAS,0.794,0.757,0.829,75
+1,8,al4k/al64,time FIX64,0.88,0.86,0.899,75
+1,8,al64/al8,time FIX64,0.946,0.91,0.983,75
+1,8,al4k/al8,time FIX64,0.833,0.795,0.869,75
+1,1,al8,ratio FIX64/F64_CAS,0.98,0.971,0.991,75
+1,1,al64,ratio FIX64/F64_CAS,0.981,0.969,0.992,75
+1,1,al4k,ratio FIX64/F64_CAS,1.04,1.029,1.052,75
+1,1,al4k/al64,change ratio FIX64/F64_CAS,1.061,1.05,1.071,75
+1,1,al64/al8,change ratio FIX64/F64_CAS,1.0,0.99,1.009,75
+1,1,al4k/al8,change ratio FIX64/F64_CAS,1.061,1.05,1.072,75
+1,8,al8,ratio FIX64/F64_CAS,1.205,1.17,1.245,75
+1,8,al64,ratio FIX64/F64_CAS,1.164,1.132,1.196,75
+1,8,al4k,ratio FIX64/F64_CAS,1.149,1.128,1.174,75
+1,8,al4k/al64,change ratio FIX64/F64_CAS,0.987,0.963,1.013,75
+1,8,al64/al8,change ratio FIX64/F64_CAS,0.967,0.927,1.005,75
+1,8,al4k/al8,change ratio FIX64/F64_CAS,0.954,0.924,0.981,75
+2,1,al8,nodes_serial,125.0,48.0,239.0,75
+2,1,al4k/al64,time serial,1.04,1.032,1.048,75
+2,1,al64/al8,time serial,0.995,0.992,0.998,75
+2,1,al4k/al8,time serial,1.035,1.028,1.042,75
+2,1,al4k/al64,time F64_CAS,1.192,1.154,1.23,75
+2,1,al64/al8,time F64_CAS,0.997,0.992,1.002,75
+2,1,al4k/al8,time F64_CAS,1.188,1.15,1.228,75
+2,1,al4k/al64,time FIX64,1.146,1.112,1.18,75
+2,1,al64/al8,time FIX64,1.004,0.997,1.01,75
+2,1,al4k/al8,time FIX64,1.15,1.116,1.184,75
+2,8,al4k/al64,time F64_CAS,0.911,0.89,0.933,75
+2,8,al64/al8,time F64_CAS,0.946,0.921,0.972,75
+2,8,al4k/al8,time F64_CAS,0.862,0.83,0.894,75
+2,8,al4k/al64,time FIX64,0.914,0.887,0.941,75
+2,8,al64/al8,time FIX64,0.972,0.952,0.992,75
+2,8,al4k/al8,time FIX64,0.889,0.857,0.92,75
+2,1,al8,ratio FIX64/F64_CAS,0.99,0.98,1.002,75
+2,1,al64,ratio FIX64/F64_CAS,0.983,0.976,0.991,75
+2,1,al4k,ratio FIX64/F64_CAS,1.023,1.014,1.032,75
+2,1,al4k/al64,change ratio FIX64/F64_CAS,1.04,1.033,1.047,75
+2,1,al64/al8,change ratio FIX64/F64_CAS,0.993,0.984,1.004,75
+2,1,al4k/al8,change ratio FIX64/F64_CAS,1.033,1.024,1.043,75
+2,8,al8,ratio FIX64/F64_CAS,1.2,1.165,1.234,75
+2,8,al64,ratio FIX64/F64_CAS,1.168,1.145,1.191,75
+2,8,al4k,ratio FIX64/F64_CAS,1.164,1.138,1.19,75
+2,8,al4k/al64,change ratio FIX64/F64_CAS,0.997,0.969,1.025,75
+2,8,al64/al8,change ratio FIX64/F64_CAS,0.973,0.946,1.001,75
+2,8,al4k/al8,change ratio FIX64/F64_CAS,0.97,0.931,1.013,75
+3,1,al8,nodes_serial,23.0,8.0,26.0,75
+3,1,al4k/al64,time serial,1.036,1.027,1.045,75
+3,1,al64/al8,time serial,0.995,0.992,0.998,75
+3,1,al4k/al8,time serial,1.03,1.022,1.039,75
+3,1,al4k/al64,time F64_CAS,1.093,1.062,1.129,75
+3,1,al64/al8,time F64_CAS,0.98,0.964,0.995,75
+3,1,al4k/al8,time F64_CAS,1.071,1.036,1.11,75
+3,1,al4k/al64,time FIX64,1.063,1.027,1.101,75
+3,1,al64/al8,time FIX64,1.009,0.995,1.022,75
+3,1,al4k/al8,time FIX64,1.072,1.044,1.102,75
+3,8,al4k/al64,time F64_CAS,0.946,0.929,0.963,75
+3,8,al64/al8,time F64_CAS,0.945,0.928,0.964,75
+3,8,al4k/al8,time F64_CAS,0.894,0.876,0.912,75
+3,8,al4k/al64,time FIX64,0.9,0.872,0.927,75
+3,8,al64/al8,time FIX64,0.989,0.963,1.017,75
+3,8,al4k/al8,time FIX64,0.889,0.865,0.915,75
+3,1,al8,ratio FIX64/F64_CAS,1.001,0.982,1.02,75
+3,1,al64,ratio FIX64/F64_CAS,0.973,0.959,0.987,75
+3,1,al4k,ratio FIX64/F64_CAS,1.001,0.987,1.016,75
+3,1,al4k/al64,change ratio FIX64/F64_CAS,1.029,1.009,1.051,75
+3,1,al64/al8,change ratio FIX64/F64_CAS,0.972,0.946,0.995,75
+3,1,al4k/al8,change ratio FIX64/F64_CAS,1.0,0.987,1.014,75
+3,8,al8,ratio FIX64/F64_CAS,1.255,1.228,1.283,75
+3,8,al64,ratio FIX64/F64_CAS,1.2,1.173,1.228,75
+3,8,al4k,ratio FIX64/F64_CAS,1.261,1.215,1.304,75
+3,8,al4k/al64,change ratio FIX64/F64_CAS,1.051,1.021,1.081,75
+3,8,al64/al8,change ratio FIX64/F64_CAS,0.956,0.929,0.983,75
+3,8,al4k/al8,change ratio FIX64/F64_CAS,1.005,0.972,1.038,75

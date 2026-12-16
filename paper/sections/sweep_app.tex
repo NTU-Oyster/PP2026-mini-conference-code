@@ -1,0 +1,12 @@
+\section{Combining parameters}
+\label{app:sweep}
+Figure~\ref{fig:sweep} varies one parameter at a time. With $m=1$ on 8 threads, speedup grows
+slowly up to $D=3$ (\V{swsp:m1:p8:PACK64_D3B64}$\times$), jumps at $D=4$
+(\V{swsp:m1:p8:PACK64_D4B64}$\times$), and changes little beyond it. The visit distribution
+explains the jump (Figure~\ref{fig:depth}). In the median state,
+the most visited node that is still shared is updated by \V{dshare:D3}\% of all iterations when
+three levels are combined, but by \V{dshare:D4}\% when four are, and the shared updates per
+iteration fall from \V{dupd:D3} to \V{dupd:D4}. The fourth level is where most states stop
+funneling every iteration through one node. Publishing every iteration ($B=1$) gives
+\V{swsp:m1:p8:PACK64_D4B1}$\times$; the gain flattens beyond $B=64$.
+

@@ -1,0 +1,7 @@
+# started on Sun Dec 13 16:45:39 2026
+
+9973647262,,cycles:u,2974522189,100.00,,
+14114281681,,instructions:u,2974522189,100.00,,
+17853666,,mem_load_retired.l2_miss:u,2974522189,100.00,,
+1570794,,mem_load_retired.l3_miss:u,2974522189,100.00,,
+503480,,l2_rqsts.rfo_miss:u,2974522189,100.00,,

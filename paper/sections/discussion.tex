@@ -1,0 +1,49 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\paragraph{What the format buys}
+On x86 the format of the reward sum selects the synchronization protocol. \Fix gets a
+native lock-free update without significantly changing decisions, and it gains most where contention is
+highest (SMT, two sockets). Narrower floating-point formats save memory our open-loop trees do not
+need (on closed-loop trees we compared only formats of equal node size) and lose accuracy once the sums approach $2^{24}$ (FP32) or $2^{8}$ (BF16) times the reward resolution.
+These conclusions are specific to x86; Arm's optional atomic floating-point
+adds~\cite{arm2025features} remove the CAS loop but not the rounding.
+
+\paragraph{When to share a tree}
+With cheap iterations root
+parallelization is several times faster and decides at least as well. A shared tree decided
+significantly better (after Holm correction) only with 64 rollouts per leaf and a 1\,ms
+deadline, on 8 and on 72 threads.
+
+\paragraph{What exactness buys}
+Exact integer sums do not depend on the order of the additions, so merging delayed updates
+has no numerical side effects. Packing saves atomics but not time under contention; write
+combining saves both, at a cost in staleness: the shared tree drifts toward root
+parallelization in speed and in decision quality. Combining on \Fix needs only a bound on the rewards; \Fpack also needs a known
+reward quantum (chips, scores, win/draw/loss).
+
+\paragraph{Limitations}
+(1) Both machines have the same x86 processor; other microarchitectures, in particular ones
+with atomic floating-point adds, are untested. The cluster gave us at most 8 physical cores.
+(2) Without counters on the cluster, the cache-line explanations for its 8-core runs rest on
+timing, retry counts and the microbenchmark.
+(3) Open-loop nodes keyed only by public actions make the tree small and hot; it fits in
+L2. A closed-loop tree that exceeds L2, and a layout that spreads the same tree over memory,
+changed the \Fcas/\Fix ratio by a few percent at most (\S\ref{sec:bigtree}), but with 8 or more
+threads neither raised the L2 miss rate. Searches dominated by misses to DRAM (much larger
+budgets, or larger games such as multiplayer poker) are untested, and on closed-loop trees we
+measured speed, not decision quality.
+(4) Rollouts are uniformly random and the agent loses to a simple rule-based player
+(Appendix~\ref{app:match}), and rollouts per leaf stand in for the heavier evaluation of real
+engines. (5) Quality is measured against a high-budget FP64 reference, not the optimum. (6) Neither machine was reserved exclusively, so every comparison is interleaved; absolute
+speedups depend on the clock (\S\ref{sec:ws}) and on code details (Appendix~\ref{app:select}).
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+On heads-up limit Hold'em, 64-bit fixed point with \texttt{fetch\_add} is the best format for
+the node statistics of tree-parallel ISMCTS: its decisions never differed significantly from
+FP64, and it beats a floating-point CAS loop under contention, increasingly so up to 72 cores.
+Exact sums let threads buffer their hottest updates, at a cost in decision quality. Use root
+parallelization unless iterations are expensive and the deadline short; then use a shared
+fixed-point tree.

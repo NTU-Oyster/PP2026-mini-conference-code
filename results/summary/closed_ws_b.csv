@@ -1,0 +1,106 @@
+street,threads,loop,measure,value,lo,hi,n
+all,1,open,footprint_MiB,0.007,0.0,0.324,150
+all,1,closed,footprint_MiB,1.45,0.0,39.064,150
+all,72,open,ratio FIX64/F64_CAS,1.424,1.372,1.473,150
+all,72,closed,ratio FIX64/F64_CAS,1.447,1.397,1.496,150
+all,72,closed/open,ratio FIX64/F64_CAS,1.016,0.977,1.057,150
+all,72,open,ratio PACK64/F64_CAS,1.614,1.554,1.674,150
+all,72,closed,ratio PACK64/F64_CAS,1.693,1.638,1.748,150
+all,72,closed/open,ratio PACK64/F64_CAS,1.049,1.013,1.087,150
+all,72,open,ratio PACK64_D4B64/FIX64,5.587,4.161,7.441,150
+all,72,closed,ratio PACK64_D4B64/FIX64,9.132,8.04,10.347,150
+all,72,closed/open,ratio PACK64_D4B64/FIX64,1.635,1.308,2.065,150
+all,72,open,speedup F64_CAS,0.546,0.366,0.732,150
+all,72,open,speedup FIX64,0.759,0.518,0.994,150
+all,72,open,speedup PACK64,0.916,0.595,1.127,150
+all,72,open,speedup PACK64_D4B64,5.633,1.725,8.583,150
+all,72,open,speedup root,22.803,15.604,33.864,150
+all,72,closed,speedup F64_CAS,0.796,0.382,1.154,150
+all,72,closed,speedup FIX64,1.189,0.571,1.698,150
+all,72,closed,speedup PACK64,1.385,0.702,2.006,150
+all,72,closed,speedup PACK64_D4B64,9.115,7.45,11.999,150
+all,72,closed,speedup root,28.914,20.075,41.461,150
+0,1,open,footprint_MiB,0.131,0.048,0.324,39
+0,1,closed,footprint_MiB,38.709,31.894,39.064,39
+0,72,open,ratio FIX64/F64_CAS,1.506,1.449,1.556,39
+0,72,closed,ratio FIX64/F64_CAS,1.427,1.356,1.505,39
+0,72,closed/open,ratio FIX64/F64_CAS,0.948,0.894,1.007,39
+0,72,open,ratio PACK64/F64_CAS,1.665,1.58,1.761,39
+0,72,closed,ratio PACK64/F64_CAS,1.691,1.58,1.809,39
+0,72,closed/open,ratio PACK64/F64_CAS,1.016,0.948,1.083,39
+0,72,open,ratio PACK64_D4B64/FIX64,3.585,2.054,6.3,39
+0,72,closed,ratio PACK64_D4B64/FIX64,7.39,6.929,7.876,39
+0,72,closed/open,ratio PACK64_D4B64/FIX64,2.061,1.154,3.644,39
+0,72,open,speedup F64_CAS,0.767,0.543,1.049,39
+0,72,open,speedup FIX64,1.167,0.814,1.619,39
+0,72,open,speedup PACK64,1.298,0.86,1.714,39
+0,72,open,speedup PACK64_D4B64,2.57,1.953,7.717,39
+0,72,open,speedup root,21.406,12.158,30.645,39
+0,72,closed,speedup F64_CAS,1.164,1.103,1.253,39
+0,72,closed,speedup FIX64,1.705,1.49,1.876,39
+0,72,closed,speedup PACK64,2.002,1.812,2.177,39
+0,72,closed,speedup PACK64_D4B64,12.477,11.464,13.395,39
+0,72,closed,speedup root,54.827,35.347,67.689,39
+1,1,open,footprint_MiB,0.019,0.007,0.052,36
+1,1,closed,footprint_MiB,5.716,2.671,16.561,36
+1,72,open,ratio FIX64/F64_CAS,1.295,1.162,1.436,36
+1,72,closed,ratio FIX64/F64_CAS,1.379,1.266,1.494,36
+1,72,closed/open,ratio FIX64/F64_CAS,1.065,0.963,1.168,36
+1,72,open,ratio PACK64/F64_CAS,1.573,1.443,1.695,36
+1,72,closed,ratio PACK64/F64_CAS,1.674,1.603,1.751,36
+1,72,closed/open,ratio PACK64/F64_CAS,1.064,0.99,1.149,36
+1,72,open,ratio PACK64_D4B64/FIX64,2.605,1.712,4.193,36
+1,72,closed,ratio PACK64_D4B64/FIX64,6.529,5.158,8.422,36
+1,72,closed/open,ratio PACK64_D4B64/FIX64,2.506,1.884,3.25,36
+1,72,open,speedup F64_CAS,0.692,0.609,0.748,36
+1,72,open,speedup FIX64,0.904,0.699,1.045,36
+1,72,open,speedup PACK64,1.072,0.92,1.221,36
+1,72,open,speedup PACK64_D4B64,1.701,1.463,2.261,36
+1,72,open,speedup root,19.981,14.773,35.736,36
+1,72,closed,speedup F64_CAS,1.082,0.865,1.383,36
+1,72,closed,speedup FIX64,1.681,1.276,1.942,36
+1,72,closed,speedup PACK64,2.022,1.537,2.358,36
+1,72,closed,speedup PACK64_D4B64,9.84,7.862,11.812,36
+1,72,closed,speedup root,24.765,19.942,42.988,36
+2,1,open,footprint_MiB,0.004,0.002,0.007,36
+2,1,closed,footprint_MiB,0.1,0.049,0.229,36
+2,72,open,ratio FIX64/F64_CAS,1.439,1.365,1.503,36
+2,72,closed,ratio FIX64/F64_CAS,1.485,1.383,1.573,36
+2,72,closed/open,ratio FIX64/F64_CAS,1.032,0.954,1.112,36
+2,72,open,ratio PACK64/F64_CAS,1.571,1.437,1.707,36
+2,72,closed,ratio PACK64/F64_CAS,1.647,1.528,1.773,36
+2,72,closed/open,ratio PACK64/F64_CAS,1.048,0.966,1.142,36
+2,72,open,ratio PACK64_D4B64/FIX64,6.134,3.61,9.825,36
+2,72,closed,ratio PACK64_D4B64/FIX64,8.34,7.137,10.007,36
+2,72,closed/open,ratio PACK64_D4B64/FIX64,1.36,0.814,2.355,36
+2,72,open,speedup F64_CAS,0.526,0.487,0.583,36
+2,72,open,speedup FIX64,0.777,0.689,0.859,36
+2,72,open,speedup PACK64,0.916,0.636,1.006,36
+2,72,open,speedup PACK64_D4B64,6.34,1.547,9.128,36
+2,72,open,speedup root,27.239,17.889,35.966,36
+2,72,closed,speedup F64_CAS,0.665,0.569,0.722,36
+2,72,closed,speedup FIX64,0.986,0.873,1.181,36
+2,72,closed,speedup PACK64,1.123,0.87,1.346,36
+2,72,closed,speedup PACK64_D4B64,7.814,6.916,8.718,36
+2,72,closed,speedup root,29.614,16.611,36.667,36
+3,1,open,footprint_MiB,0.001,0.0,0.001,39
+3,1,closed,footprint_MiB,0.001,0.0,0.001,39
+3,72,open,ratio FIX64/F64_CAS,1.455,1.385,1.529,39
+3,72,closed,ratio FIX64/F64_CAS,1.499,1.401,1.586,39
+3,72,closed/open,ratio FIX64/F64_CAS,1.03,0.969,1.097,39
+3,72,open,ratio PACK64/F64_CAS,1.642,1.53,1.753,39
+3,72,closed,ratio PACK64/F64_CAS,1.755,1.639,1.88,39
+3,72,closed/open,ratio PACK64/F64_CAS,1.068,1.018,1.123,39
+3,72,open,ratio PACK64_D4B64/FIX64,16.148,15.422,16.892,39
+3,72,closed,ratio PACK64_D4B64/FIX64,16.725,15.699,17.751,39
+3,72,closed/open,ratio PACK64_D4B64/FIX64,1.036,0.977,1.097,39
+3,72,open,speedup F64_CAS,0.339,0.299,0.376,39
+3,72,open,speedup FIX64,0.496,0.446,0.561,39
+3,72,open,speedup PACK64,0.549,0.492,0.675,39
+3,72,open,speedup PACK64_D4B64,7.76,6.893,9.54,39
+3,72,open,speedup root,22.89,15.837,29.646,39
+3,72,closed,speedup F64_CAS,0.325,0.282,0.369,39
+3,72,closed,speedup FIX64,0.504,0.412,0.558,39
+3,72,closed,speedup PACK64,0.569,0.48,0.673,39
+3,72,closed,speedup PACK64_D4B64,7.947,6.476,9.866,39
+3,72,closed,speedup root,22.331,17.826,26.404,39

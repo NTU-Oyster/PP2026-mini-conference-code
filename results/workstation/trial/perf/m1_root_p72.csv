@@ -1,0 +1,2 @@
+scheme,format,threads,budget,state_id,seed,wall_time_s,rollouts_per_s,cas_retries,lock_waits,node_count,bytes_per_node,updates,lost_expansions,playouts,street,atomics
+root,F64_PLAIN,72,1000000,0,1000,0.020265401,49345186.9,0,0,133293,32,5843619,0,1,0,0

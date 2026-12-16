@@ -1,0 +1,8 @@
+# started on Sun Dec 13 19:20:35 2026
+
+109293976345,,cycles:u,31815093383,100.00,,
+28770932564,,instructions:u,31815093383,100.00,,
+130311160,,mem_load_retired.l2_miss:u,31815093383,100.00,,
+956,,mem_load_retired.l3_miss:u,31815093383,100.00,,
+82268656,,mem_load_l3_hit_retired.xsnp_fwd:u,31815093383,100.00,,
+0,,mem_load_l3_miss_retired.remote_hitm:u,31815093383,100.00,,

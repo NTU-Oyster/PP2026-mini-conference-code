@@ -1,0 +1,21 @@
+\section*{Workload Distribution}
+\pdfbookmark[1]{Workload Distribution}{workload}
+
+\paragraph{Yi Huang}
+Designed the study and the experimental protocol. Implemented the tree-parallel ISMCTS with
+the reward-sum format policies, \Fpack, write combining and the per-thread counters. Analyzed
+the scaling, two-socket, hardware-counter, closed-loop and node-layout results, and drafted
+the paper and the rebuttal.
+
+\paragraph{Heng-Yi Li}
+Implemented the Hold'em and Leduc engines, the hand evaluator and the correctness tests
+(rules, evaluator, parallel consistency, ThreadSanitizer), and generated the decision-state
+set. Carried out the statistical analysis of decision quality (bootstrap intervals,
+equivalence tests, Holm correction), produced the figures, and recorded the video
+presentation of the paper.
+
+\paragraph{Yu-Chi Shih}
+Ran the experiments on the cluster and the workstation (scaling, decision quality, equal
+time, matches, microbenchmark, hardware counters, closed-loop and node-layout runs) and kept
+the environment records of every batch. Surveyed the related work, checked the references,
+and prepared the build and run scripts and the README.

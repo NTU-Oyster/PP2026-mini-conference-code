@@ -1,0 +1,7 @@
+# started on Sun Dec 13 16:45:42 2026
+
+10901403964,,cycles:u,3234556105,100.00,,
+15652745099,,instructions:u,3234556105,100.00,,
+18884380,,mem_load_retired.l2_miss:u,3234556105,100.00,,
+1388962,,mem_load_retired.l3_miss:u,3234556105,100.00,,
+603669,,l2_rqsts.rfo_miss:u,3234556105,100.00,,

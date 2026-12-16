@@ -1,0 +1,8 @@
+# started on Sun Dec 13 19:20:48 2026
+
+99285462554,,cycles:u,28881400111,100.00,,
+30807450858,,instructions:u,28881400111,100.00,,
+123931504,,mem_load_retired.l2_miss:u,28881400111,100.00,,
+1427489,,mem_load_retired.l3_miss:u,28881400111,100.00,,
+63586069,,mem_load_l3_hit_retired.xsnp_fwd:u,28881400111,100.00,,
+0,,mem_load_l3_miss_retired.remote_hitm:u,28881400111,100.00,,

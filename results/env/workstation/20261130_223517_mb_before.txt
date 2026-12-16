@@ -1,0 +1,32 @@
+西元2026年11月30日 (週一) 22時35分17秒 CST
+ 22:35:17 up 4 days, 20:04,  6 users,  load average: 0.15, 0.34, 0.37
+top - 22:35:17 up 4 days, 20:04,  6 users,  load average: 0.15, 0.34, 0.37
+Tasks: 1386 total, 1 running, 1385 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  0.2 us,  0.4 sy,  0.0 ni, 99.3 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 773387.9 total, 461623.1 free, 298930.6 used, 306504.7 buff/cache     
+MiB Swap:  20480.0 total,  20480.0 free,      0.0 used. 474457.2 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 602180 root      20   0  487460  23348  16852 S  74.1   0.0     13,09 WS Moni+
+ 931604 user              20   0   22068  11488   8528 R  11.1   0.0   0:00.08 top
+ 599816 root      20   0 8812852 225864 208080 S   3.7   0.0   4:40.13 fail2ba+
+ 703249 user              20   0  105924  40984  35112 S   3.7   0.0   0:08.93 sssd_be
+      1 root      20   0   22528  17464  11588 S   0.0   0.0   2:44.78 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.35 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      9 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     14 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     16 root      20   0       0      0      0 S   0.0   0.0   2:23.06 ksoftir+
+     17 root      -2   0       0      0      0 I   0.0   0.0   9:23.13 rcu_pre+
+     18 root      -2   0       0      0      0 S   0.0   0.0   0:00.00 rcub/1
+     19 root      20   0       0      0      0 S   0.0   0.0   0:00.08 rcu_exp+
+     20 root      20   0       0      0      0 S   0.0   0.0   0:00.20 rcu_exp+
+     21 root      rt   0       0      0      0 S   0.0   0.0   0:00.82 migrati+
+     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_in+
+     23 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0

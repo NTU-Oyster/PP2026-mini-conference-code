@@ -1,0 +1,7 @@
+# started on Sun Dec 13 16:45:53 2026
+
+6726629355,,cycles:u,1979127393,100.00,,
+12578240467,,instructions:u,1979127393,100.00,,
+5159,,mem_load_retired.l2_miss:u,1979127393,100.00,,
+925,,mem_load_retired.l3_miss:u,1979127393,100.00,,
+5332,,l2_rqsts.rfo_miss:u,1979127393,100.00,,

@@ -1,0 +1,4 @@
+agent,opponent,ucb_c,pairs,seed,mbb_per_hand,ci95
+ismcts:10000,random,0.25,5000,777,1098.8,73.0
+ismcts:10000,call,0.25,5000,777,520.4,38.4
+ismcts:10000,rule,0.25,5000,777,-464.4,76.3

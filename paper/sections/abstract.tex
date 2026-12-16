@@ -1,0 +1,21 @@
+In tree-parallel Monte Carlo tree search, all threads update the statistics of the same
+nodes. x86 has no atomic floating-point add, so a floating-point reward sum needs a lock or a
+compare-and-swap (CAS) loop, while a fixed-point sum can use one \texttt{fetch\_add}. The
+numeric format of the node statistics thus decides both how threads synchronize and how much
+rounding error the search accumulates. We study this choice in information-set MCTS for
+heads-up limit Texas Hold'em, comparing five formats with root parallelization on 8 cores of
+one socket and up to 72 cores of two sockets, with all schemes run interleaved. Fixed point is
+\V{rratio:m1:p8:F64_CAS/FIX64}$\times$ faster than the CAS loop on 8 cores and
+\V{wratio:m1:p72:F64_CAS/FIX64}$\times$ on 72, and its decisions never differ significantly
+from 64-bit floating point; single-threaded FP32 loses accuracy at $10^7$ iterations, and
+bfloat16 at every budget. The speed gap changes by only a few percent on closed-loop trees (preflop median
+\V{cl:cluster:0:p1:closed:footprint_MiB}\,MiB) and when the nodes of one tree are spread over memory. The open-loop betting tree is tiny and hot: with one rollout per leaf, every format is slower
+than the sequential search, while root parallelization reaches
+\V{rsp:m1:p8:root}$\times$ on 8 cores. Because poker rewards are whole chips, integer sums are
+exact. This lets each thread combine its updates of the hottest levels without changing the
+final sums. Combining gives the only shared open-loop tree that beats the sequential search with
+one rollout per leaf (median \V{stc464med:s1}--\V{stc464med:s3}$\times$ across betting rounds
+on 8 cores), but its delayed updates cost as much decision quality per
+iteration as the extra iterations gain in equal time. The format therefore matters only when a
+tree is shared, and in our runs sharing pays off in decision quality only when iterations are
+expensive and the deadline is short.

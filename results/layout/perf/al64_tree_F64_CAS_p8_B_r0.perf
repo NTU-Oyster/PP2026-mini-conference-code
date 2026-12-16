@@ -1,0 +1,8 @@
+# started on Sun Dec 13 19:16:26 2026
+
+113562820292,,cycles:u,33031175605,100.00,,
+28649566556,,instructions:u,33031175605,100.00,,
+136728716,,mem_load_retired.l1_miss:u,33031175605,100.00,,
+123925602,,l2_rqsts.rfo_miss:u,33031175605,100.00,,
+146078,,dtlb_load_misses.walk_completed:u,33031175605,100.00,,
+35475687,,mem_load_l3_hit_retired.xsnp_no_fwd:u,33031175605,100.00,,

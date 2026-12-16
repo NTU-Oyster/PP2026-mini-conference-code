@@ -1,0 +1,8 @@
+# started on Sun Dec 13 19:14:22 2026
+
+380921257455,,cycles:u,154655716708,100.00,,
+29989504247,,instructions:u,154655716708,100.00,,
+96693904,,mem_load_retired.l1_miss:u,154655716708,100.00,,
+150963833,,l2_rqsts.rfo_miss:u,154655716708,100.00,,
+118413,,dtlb_load_misses.walk_completed:u,154655716708,100.00,,
+27984573,,mem_load_l3_hit_retired.xsnp_no_fwd:u,154655716708,100.00,,

@@ -1,0 +1,81 @@
+2026-12-12_22:53:57
+ 22:53:57 up 16 days, 20:23, 11 users,  load average: 1.60, 0.92, 0.86
+144
+架構：                                   x86_64
+CPU 作業模式：                           32-bit, 64-bit
+Address sizes:                           46 bits physical, 57 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  144
+On-line CPU(s) list:                     0-143
+供應商識別號：                           GenuineIntel
+Model name:                              Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz
+CPU 家族：                               6
+型號：                                   106
+每核心執行緒數：                         2
+每通訊端核心數：                         36
+Socket(s):                               2
+製程：                                   6
+Microcode version:                       0xd000363
+CPU(s) scaling MHz:                      24%
+CPU max MHz:                             3500.0000
+CPU min MHz:                             800.0000
+BogoMIPS:                                4201.00
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 intel_ppin ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect wbnoinvd dtherm ida arat pln pts hwp hwp_act_window hwp_epp hwp_pkg_req vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm md_clear pconfig flush_l1d arch_capabilities
+虛擬：                                   VT-x
+L1d cache:                               3.4 MiB (72 instances)
+L1i cache:                               2.3 MiB (72 instances)
+L2 cache:                                90 MiB (72 instances)
+L3 cache:                                108 MiB (2 instances)
+NUMA 節點：                              2
+NUMA node0 CPU(s)：                      0-35,72-107
+NUMA node1 CPU(s)：                      36-71,108-143
+Vulnerability Gather data sampling:      Vulnerable: No microcode
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Mitigation; Aligned branch/return thunks
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable
+Vulnerability Old microcode:             Vulnerable
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI SW loop, KVM SW loop
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+top - 22:53:58 up 16 days, 20:23, 11 users,  load average: 1.60, 0.92, 0.86
+Tasks: 1689 total, 2 running, 1687 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  0.5 us,  1.2 sy,  0.0 ni, 98.3 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 773387.9 total, 592821.5 free,  55938.0 used, 171542.4 buff/cache     
+MiB Swap:  20480.0 total,  19128.2 free,   1351.8 used. 717449.9 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 258689 root      20   0  555964  30412  16648 S 107.5   0.0    5d+20h WS Moni+
+2787898 root      20   0  903348 223960  15596 R  92.6   0.0   0:40.92 puppet
+2788520 user              20   0   22748  12148   8588 R  18.5   0.0   0:00.12 top
+2563736 root      20   0 6198436   2.2g   1.5g S   7.4   0.3     24,34 falcon-+
+ 335800 user              20   0  100140  33064  28668 S   3.7   0.0   0:31.48 sssd
+ 335801 user              20   0  107316  41800  35584 S   3.7   0.0   2:00.73 sssd_be
+1825548 user          20   0  379368  42336  19348 S   3.7   0.0  13:51.58 herdr
+      1 root      20   0   23056  18184  11668 S   0.0   0.0 176:49.64 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:03.70 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      9 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     14 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     16 root      20   0       0      0      0 S   0.0   0.0   1:31.75 ksoftir+
+     17 root      -2   0       0      0      0 I   0.0   0.0  39:10.96 rcu_pre+
+     18 root      -2   0       0      0      0 S   0.0   0.0   0:00.00 rcub/1
+     19 root      20   0       0      0      0 S   0.0   0.0   0:01.64 rcu_exp+
+     20 root      20   0       0      0      0 S   0.0   0.0   0:03.73 rcu_exp+
+3360d68680dbe330da13c9453ab6d2b8  build-cl/main_bench

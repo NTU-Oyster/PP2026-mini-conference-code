@@ -1,0 +1,35 @@
+2026-12-13_19:45:55
+ 19:45:55 up 17 days, 17:14,  9 users,  load average: 23.54, 12.85, 8.62
+top - 19:45:55 up 17 days, 17:14,  9 users,  load average: 23.54, 12.85, 8.62
+Tasks: 1648 total, 1 running, 1647 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  0.1 us,  0.2 sy,  0.0 ni, 99.7 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 773387.9 total, 295425.9 free, 387301.7 used, 368114.3 buff/cache     
+MiB Swap:  20480.0 total,  20480.0 free,      0.0 used. 386086.2 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+3640407 user              20   0   22588  11916   8564 R  23.0   0.0   0:00.12 top
+3528499 user          20   0  137.3g 100.7g  25888 S   3.8  13.3    4d+17h qemu-sy+
+      1 root      20   0   22936  17676  11708 S   0.0   0.0 280:57.07 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:02.05 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      9 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     14 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     16 root      20   0       0      0      0 S   0.0   0.0   1:50.15 ksoftir+
+     17 root      -2   0       0      0      0 I   0.0   0.0  41:57.75 rcu_pre+
+     18 root      -2   0       0      0      0 S   0.0   0.0   0:00.00 rcub/1
+     19 root      20   0       0      0      0 S   0.0   0.0   0:00.36 rcu_exp+
+     20 root      20   0       0      0      0 S   0.0   0.0   0:00.85 rcu_exp+
+     21 root      rt   0       0      0      0 S   0.0   0.0   0:03.71 migrati+
+     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_in+
+     23 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0
+     24 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1
+     25 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_in+
+47817a09bebd5a9356e351b675b347d6  build-al64/main_bench
+0260ed0ac405d512922e01eadffd9164  build-al64k/main_bench
+pool 16384

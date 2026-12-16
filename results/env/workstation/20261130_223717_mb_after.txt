@@ -1,0 +1,32 @@
+西元2026年11月30日 (週一) 22時37分17秒 CST
+ 22:37:17 up 4 days, 20:06,  6 users,  load average: 34.63, 10.58, 3.93
+top - 22:37:17 up 4 days, 20:06,  6 users,  load average: 34.63, 10.58, 3.93
+Tasks: 1388 total, 1 running, 1387 sleep, 0 d-sleep, 0 stopped, 0 zombie
+%Cpu(s):  0.1 us,  0.1 sy,  0.0 ni, 99.8 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem : 773387.9 total, 461647.4 free, 298906.0 used, 306505.0 buff/cache     
+MiB Swap:  20480.0 total,  20480.0 free,      0.0 used. 474481.8 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+ 932397 user              20   0   22068  11552   8588 R  17.7   0.0   0:00.05 top
+      1 root      20   0   22528  17464  11588 S   0.0   0.0   2:44.78 systemd
+      2 root      20   0       0      0      0 S   0.0   0.0   0:00.35 kthreadd
+      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      8 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+      9 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     12 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     14 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
+     16 root      20   0       0      0      0 S   0.0   0.0   2:23.14 ksoftir+
+     17 root      -2   0       0      0      0 I   0.0   0.0   9:23.41 rcu_pre+
+     18 root      -2   0       0      0      0 S   0.0   0.0   0:00.00 rcub/1
+     19 root      20   0       0      0      0 S   0.0   0.0   0:00.08 rcu_exp+
+     20 root      20   0       0      0      0 S   0.0   0.0   0:00.20 rcu_exp+
+     21 root      rt   0       0      0      0 S   0.0   0.0   0:00.82 migrati+
+     22 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_in+
+     23 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/0
+     24 root      20   0       0      0      0 S   0.0   0.0   0:00.00 cpuhp/1
+     25 root     -51   0       0      0      0 S   0.0   0.0   0:00.00 idle_in+
+     26 root      rt   0       0      0      0 S   0.0   0.0   0:04.76 migrati+

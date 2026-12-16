@@ -1,0 +1,2 @@
+scheme,format,threads,budget,state_id,seed,wall_time_s,rollouts_per_s,cas_retries,lock_waits,node_count,bytes_per_node,updates,lost_expansions,playouts,street,atomics
+tree,F64_LOCK,8,1000000,0,1000,0.533418762,1874699.7,0,396534,5529,32,9026273,12,1,0,13536645

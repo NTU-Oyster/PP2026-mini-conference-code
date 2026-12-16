@@ -1,0 +1,7 @@
+# started on Sun Dec 13 16:45:58 2026
+
+7688914886,,cycles:u,2257871888,100.00,,
+14020215646,,instructions:u,2257871888,100.00,,
+4471,,mem_load_retired.l2_miss:u,2257871888,100.00,,
+999,,mem_load_retired.l3_miss:u,2257871888,100.00,,
+5012,,l2_rqsts.rfo_miss:u,2257871888,100.00,,

@@ -1,0 +1,21 @@
+results/env/env_20261201_024103.txt
+omp tid 0 core 0,72
+omp tid 1 core 0,72
+omp tid 2 core 1,73
+omp tid 3 core 1,73
+omp tid 4 core 2,74
+omp tid 5 core 2,74
+omp tid 6 core 3,75
+omp tid 7 core 3,75
+omp tid 8 core 4,76
+omp tid 9 core 4,76
+omp tid 10 core 5,77
+omp tid 11 core 5,77
+omp tid 12 core 6,78
+omp tid 13 core 6,78
+omp tid 14 core 7,79
+omp tid 15 core 7,79
+pending=1 after 3236s
+squeue: error: Invalid user: USER
+
+Submitted batch job 167106
